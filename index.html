@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Experimento de la Cuchara PRO</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    margin:0;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    background:white;
+    color:black;
+    width:85%;
+    margin:30px auto;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.progress-bar{
+    width:100%;
+    background:#ddd;
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.progress{
+    height:15px;
+    width:0%;
+    background:#4CAF50;
+    transition:0.5s;
+}
+
+.step{
+    display:none;
+    animation:fade 0.5s;
+}
+
+.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.option{
+    background:#eee;
+    margin:10px;
+    padding:12px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.option:hover{
+    background:#ddd;
+}
+
+.correct{
+    background:#4CAF50 !important;
+    color:white;
+}
+
+.incorrect{
+    background:#e74c3c !important;
+    color:white;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#4CAF50;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#45a049;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Experimento de la Cuchara PRO</h1>
+<p>Puntaje: <span id="score">0</span></p>
+
+<div class="container">
+
+<div class="progress-bar">
+    <div class="progress" id="progress"></div>
+</div>
+
+<div class="step active">
+    <h2>Inicio</h2>
+    <p>Aprende jugando sobre conductividad térmica</p>
+    <button onclick="nextStep()">Comenzar</button>
+</div>
+
+<div class="step">
+    <h2>Materiales</h2>
+    <p>Selecciona materiales correctos</p>
+    <div class="option" onclick="seleccionar(this,true)">Metal</div>
+    <div class="option" onclick="seleccionar(this,true)">Plástico</div>
+    <div class="option" onclick="seleccionar(this,true)">Madera</div>
+    <div class="option" onclick="seleccionar(this,false)">Cartón</div>
+    <button onclick="nextStep()">Siguiente</button>
+</div>
+
+<div class="step">
+    <h2>Conducción</h2>
+    <p>¿Cuál derrite primero la mantequilla?</p>
+    <div class="option" onclick="seleccionar(this,false)">Madera</div>
+    <div class="option" onclick="seleccionar(this,true)">Metal</div>
+    <div class="option" onclick="seleccionar(this,false)">Plástico</div>
+    <button onclick="nextStep()">Siguiente</button>
+</div>
+
+<div class="step">
+    <h2>Convección</h2>
+    <p>¿Qué sucede en el agua caliente?</p>
+    <div class="option" onclick="seleccionar(this,true)">El calor sube y baja</div>
+    <div class="option" onclick="seleccionar(this,false)">No pasa nada</div>
+    <button onclick="nextStep()">Siguiente</button>
+</div>
+
+<div class="step">
+    <h2>Radiación</h2>
+    <p>¿Sientes calor sin tocar?</p>
+    <div class="option" onclick="seleccionar(this,true)">Sí</div>
+    <div class="option" onclick="seleccionar(this,false)">No</div>
+    <button onclick="nextStep()">Siguiente</button>
+</div>
+
+<div class="step">
+    <h2>Resultado</h2>
+    <p id="finalText"></p>
+    <button onclick="reiniciar()">Reiniciar</button>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+let steps = document.querySelectorAll(".step");
+let score = 0;
+
+function nextStep(){
+    steps[current].classList.remove("active");
+    current++;
+    steps[current].classList.add("active");
+    actualizarBarra();
+
+    if(current === steps.length-1){
+        document.getElementById("finalText").innerText =
+        "Tu puntaje fue: " + score + " puntos 🎯";
+    }
+}
+
+function seleccionar(elemento, correcto){
+    if(elemento.classList.contains("correct") || elemento.classList.contains("incorrect")) return;
+
+    if(correcto){
+        elemento.classList.add("correct");
+        score++;
+    }else{
+        elemento.classList.add("incorrect");
+    }
+
+    document.getElementById("score").innerText = score;
+}
+
+function actualizarBarra(){
+    let progreso = (current/(steps.length-1))*100;
+    document.getElementById("progress").style.width = progreso + "%";
+}
+
+function reiniciar(){
+    location.reload();
+}
+</script>
+
+</body>
+</html>
